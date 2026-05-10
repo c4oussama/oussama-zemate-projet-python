@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Bienvenue dans l'application de musique</h2>
+
+<p>Cette application permet de consulter une liste de musiques.</p>
+
+{% if user.is_authenticated %}
+    <a href="/musiques/" class="btn btn-primary">Voir les musiques</a>
+{% else %}
+    <a href="/login/" class="btn btn-primary">Connexion</a>
+    <a href="/inscription/" class="btn btn-success">Créer un compte</a>
+{% endif %}
+
+{% endblock %}

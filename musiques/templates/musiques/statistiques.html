@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Statistiques</h2>
+
+<table class="table table-bordered">
+    <tr><th>Nombre total de musiques</th><td>{{ nombre_musiques }}</td></tr>
+    <tr><th>Durée totale</th><td>{{ duree_totale }} secondes</td></tr>
+</table>
+
+<h4>Par artiste</h4>
+<table class="table table-bordered">
+    <tr><th>Artiste</th><th>Nombre</th><th>Durée totale</th></tr>
+    {% for item in regroupement_artiste %}
+    <tr>
+        <td>{{ item.artiste__nom_artiste }}</td>
+        <td>{{ item.nombre }}</td>
+        <td>{{ item.duree_totale }} secondes</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3" class="text-center">Aucune donnée disponible.</td></tr>
+    {% endfor %}
+</table>
+
+<h4>Par année</h4>
+<table class="table table-bordered">
+    <tr><th>Année</th><th>Nombre</th><th>Durée totale</th></tr>
+    {% for item in regroupement_annee %}
+    <tr>
+        <td>{{ item.annee }}</td>
+        <td>{{ item.nombre }}</td>
+        <td>{{ item.duree_totale }} secondes</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3" class="text-center">Aucune donnée disponible.</td></tr>
+    {% endfor %}
+</table>
+
+<a href="/musiques/" class="btn btn-secondary">Retour</a>
+
+{% endblock %}

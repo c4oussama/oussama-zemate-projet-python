@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Durée d'une sélection</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <table class="table table-bordered table-hover">
+        <tr>
+            <th>Choisir</th>
+            <th>Titre</th>
+            <th>Artiste</th>
+            <th>Genre</th>
+            <th>Durée</th>
+        </tr>
+        {% for musique in musiques %}
+        <tr>
+            <td><input type="checkbox" name="musiques" value="{{ musique.id }}"></td>
+            <td>{{ musique.titre }}</td>
+            <td>{{ musique.artiste.nom_artiste }}</td>
+            <td>{{ musique.genre.nom_genre }}</td>
+            <td>{{ musique.duree_minutes }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center">Aucune musique disponible.</td></tr>
+        {% endfor %}
+    </table>
+
+    <button type="submit" class="btn btn-primary">Calculer</button>
+    <a href="/musiques/" class="btn btn-secondary">Retour</a>
+</form>
+
+{% if musiques_selectionnees %}
+    <hr>
+    <h4>Résultat</h4>
+    <ul>
+        {% for musique in musiques_selectionnees %}
+            <li>{{ musique.titre }} : {{ musique.duree_minutes }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Durée totale :</strong> {{ duree_selection }} secondes</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Inscription</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Nom d'utilisateur</label>
+        <input type="text" name="username" class="form-control">
+        {% if form.username.errors %}
+            <div class="text-danger">{{ form.username.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label>Mot de passe</label>
+        <input type="password" name="password1" class="form-control">
+        {% if form.password1.errors %}
+            <div class="text-danger">{{ form.password1.errors }}</div>
+        {% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label>Confirmation</label>
+        <input type="password" name="password2" class="form-control">
+        {% if form.password2.errors %}
+            <div class="text-danger">{{ form.password2.errors }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Valider</button>
+    <a href="/login/" class="btn btn-secondary">Connexion</a>
+</form>
+
+{% endblock %}

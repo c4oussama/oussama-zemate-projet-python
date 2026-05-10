@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Détail de la musique</h2>
+
+<table class="table table-bordered">
+    <tr><th>Titre</th><td>{{ musique.titre }}</td></tr>
+    <tr><th>Artiste</th><td>{{ musique.artiste.nom_artiste }}</td></tr>
+    <tr><th>Biographie</th><td>{{ musique.artiste.biographie }}</td></tr>
+    <tr><th>Nationalité</th><td>{{ musique.artiste.nationalite }}</td></tr>
+    <tr><th>Genre</th><td>{{ musique.genre.nom_genre }}</td></tr>
+    <tr><th>Durée</th><td>{{ musique.duree_minutes }}</td></tr>
+    <tr><th>Date de sortie</th><td>{{ musique.date_sortie }}</td></tr>
+</table>
+
+<a href="/musiques/" class="btn btn-secondary">Retour</a>
+{% if user.is_staff %}
+    <a href="/musiques/modifier/{{ musique.id }}/" class="btn btn-warning">Modifier</a>
+    <a href="/musiques/supprimer/{{ musique.id }}/" class="btn btn-danger">Supprimer</a>
+{% endif %}
+
+{% endblock %}

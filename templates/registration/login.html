@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Connexion</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label>Nom d'utilisateur</label>
+        <input type="text" name="username" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label>Mot de passe</label>
+        <input type="password" name="password" class="form-control">
+    </div>
+
+    {% if form.errors %}
+        <div class="alert alert-danger">Informations incorrectes.</div>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">Se connecter</button>
+    <a href="/inscription/" class="btn btn-success">Créer un compte</a>
+    <a href="/" class="btn btn-secondary">Retour</a>
+</form>
+
+{% endblock %}

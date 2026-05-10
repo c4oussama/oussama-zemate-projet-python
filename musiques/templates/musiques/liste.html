@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Liste des musiques</h2>
+
+<form method="GET" class="row mb-3">
+    <div class="col-md-5">
+        <input type="text" name="recherche" class="form-control" placeholder="Titre ou artiste" value="{{ recherche|default:'' }}">
+    </div>
+
+    <div class="col-md-4">
+        <select name="genre" class="form-control">
+            <option value="">Tous les genres</option>
+            {% for genre in genres %}
+            <option value="{{ genre.id }}" {% if genre_selectionne == genre.id|stringformat:"s" %}selected{% endif %}>
+                {{ genre.nom_genre }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+        <a href="/musiques/" class="btn btn-secondary">Annuler</a>
+    </div>
+</form>
+
+{% if user.is_staff %}
+    <a href="/musiques/ajouter/" class="btn btn-success mb-3">Ajouter</a>
+{% endif %}
+<a href="/musiques/selection/" class="btn btn-info mb-3">Sélection</a>
+<a href="/musiques/statistiques/" class="btn btn-info mb-3">Statistiques</a>
+
+<table class="table table-bordered table-hover">
+    <tr>
+        <th>Lecture</th>
+        <th>Titre</th>
+        <th>Artiste</th>
+        <th>Genre</th>
+        <th>Durée</th>
+        <th>Date de sortie</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for musique in musiques %}
+    <tr>
+        <td>▶</td>
+        <td><a href="/musiques/{{ musique.id }}/">{{ musique.titre }}</a></td>
+        <td>{{ musique.artiste.nom_artiste }}</td>
+        <td>{{ musique.genre.nom_genre }}</td>
+        <td>
+            {{ musique.duree_minutes }}
+            <div class="progress mt-1">
+                <div class="progress-bar" style="width: {{ musique.largeur_barre }}%;"></div>
+            </div>
+        </td>
+        <td>{{ musique.date_sortie }}</td>
+        <td>
+            <a href="/musiques/{{ musique.id }}/" class="btn btn-primary btn-sm">Détail</a>
+            {% if user.is_staff %}
+                <a href="/musiques/modifier/{{ musique.id }}/" class="btn btn-warning btn-sm">Modifier</a>
+                <a href="/musiques/supprimer/{{ musique.id }}/" class="btn btn-danger btn-sm">Supprimer</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7" class="text-center">Aucune musique trouvée.</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
